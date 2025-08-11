@@ -1,0 +1,51 @@
+{
+  "name": "iv-brief",
+  "version": "1.0.0",
+  "main": "dist/index.js",
+  "repository": "git@github.com:claudiorodriguez/iv-brief.git",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "prebuild": "rimraf './dist'",
+    "build": "tsc",
+    "lint": "tsc --noEmit",
+    "test": "jest",
+    "start": "nodemon --watch 'src' --ignore 'src/**/*.spec.ts' --exec 'ts-node' src/index.ts"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^24.2.1",
+    "jest": "^30.0.5",
+    "nodemon": "^3.1.10",
+    "rimraf": "^6.0.1",
+    "ts-jest": "^29.4.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.2"
+  },
+  "jest": {
+    "moduleFileExtensions": [
+      "ts",
+      "tsx",
+      "js",
+      "jsx",
+      "json",
+      "node"
+    ],
+    "testRegex": "__tests__/.*\\.spec\\.(jsx?|tsx?)$",
+    "transform": {
+      "^.+\\.(t|j)sx?$": [
+        "ts-jest",
+        {
+          "tsconfig": "tsconfig.jest.json"
+        }
+      ]
+    },
+    "transformIgnorePatterns": [
+      "/node_modules/.*"
+    ]
+  }
+}
